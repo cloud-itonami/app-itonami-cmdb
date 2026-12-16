@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { VersionDrift } from './VersionDrift.js';
-import type { ParityCheck } from './ParityCheck.js';
+import type { AssetRecord } from './AssetRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,25 +17,45 @@ import type {
 
 export namespace CollectionRun {
   export type PropertyKeys =
+    | 'assetCount'
+    | 'canonicalTargetId'
+    | 'completedAt'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'gapCount'
     | 'governanceStatus'
-    | 'isRemoteShared'
-    | 'recordCount'
-    | 'runCompletedAt'
-    | 'runStartedAt'
+    | 'isSuccessful'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'runId'
+    | 'startedAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly driftRecords: VersionDrift.ObjectSet;
-    readonly parityChecks: ParityCheck.ObjectSet;
+    readonly collectedAssets: AssetRecord.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'AssetCount'
+     */
+    readonly assetCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CompletedAt'
+     */
+    readonly completedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -49,12 +68,6 @@ export namespace CollectionRun {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -76,27 +89,33 @@ export namespace CollectionRun {
     /**
      *   property status: active
      *
-     *   display name: 'IsRemoteShared'
+     *   display name: 'IsSuccessful'
      */
-    readonly isRemoteShared: $PropType['boolean'] | undefined;
+    readonly isSuccessful: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecordCount'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly recordCount: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RunCompletedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly runCompletedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RunStartedAt'
+     *   display name: 'RunId'
      */
-    readonly runStartedAt: $PropType['timestamp'] | undefined;
+    readonly runId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'StartedAt'
+     */
+    readonly startedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -130,16 +149,16 @@ export interface CollectionRun extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'CollectionRun';
-  primaryKeyApiName: 'entityId';
+  primaryKeyApiName: 'runId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: CollectionRun.ObjectSet;
     props: CollectionRun.Props;
     linksType: CollectionRun.Links;
     strictProps: CollectionRun.StrictProps;
-    requiredProps: 'entityId';
+    requiredProps: 'runId';
     apiName: 'CollectionRun';
-    description: 'A single host data collection execution that produces raw records for diffing.';
+    description: 'A single host data collection execution that produces asset records, gaps, and drift comparisons.';
     displayName: 'Collection Run';
     icon: {
       type: 'blueprint';
@@ -148,19 +167,36 @@ export interface CollectionRun extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      driftRecords: $ObjectMetadata.Link<VersionDrift, true>;
-      parityChecks: $ObjectMetadata.Link<ParityCheck, true>;
+      collectedAssets: $ObjectMetadata.Link<AssetRecord, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'runId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'AssetCount'
+       */
+      assetCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CompletedAt'
+       */
+      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,12 +209,6 @@ export interface CollectionRun extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,27 +230,33 @@ export interface CollectionRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsRemoteShared'
+       *   display name: 'IsSuccessful'
        */
-      isRemoteShared: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isSuccessful: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecordCount'
+       *   display name: 'OntologyVerificationState'
        */
-      recordCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RunCompletedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      runCompletedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RunStartedAt'
+       *   display name: 'RunId'
        */
-      runStartedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      runId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StartedAt'
+       */
+      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -236,7 +272,7 @@ export interface CollectionRun extends $ObjectTypeDefinition {
     };
     rid: 'ri.CollectionRun';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'runId';
     type: 'object';
     visibility: undefined;
   };
@@ -246,7 +282,7 @@ export const CollectionRun = {
   type: 'object',
   apiName: 'CollectionRun',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'runId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.CollectionRun',

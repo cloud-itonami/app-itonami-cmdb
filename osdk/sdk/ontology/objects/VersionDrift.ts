@@ -1,7 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CollectionRun } from './CollectionRun.js';
 import type { AssetRecord } from './AssetRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -18,31 +17,34 @@ import type {
 
 export namespace VersionDrift {
   export type PropertyKeys =
-    | 'assetId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'currentVersion'
     | 'detectedAt'
+    | 'driftId'
     | 'driftType'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'isResolved'
+    | 'ontologyVerificationState'
     | 'previousVersion'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly originatingRun: $SingleLinkAccessor<CollectionRun>;
-    readonly relatedDrifts: AssetRecord.ObjectSet;
+    readonly affectedAsset: $SingleLinkAccessor<AssetRecord>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssetId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly assetId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -64,6 +66,12 @@ export namespace VersionDrift {
     /**
      *   property status: active
      *
+     *   display name: 'DriftId'
+     */
+    readonly driftId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'DriftType'
      */
     readonly driftType: $PropType['string'] | undefined;
@@ -78,7 +86,7 @@ export namespace VersionDrift {
      *
      *   display name: 'EntityId'
      */
-    readonly entityId: $PropType['string'];
+    readonly entityId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -94,9 +102,27 @@ export namespace VersionDrift {
     /**
      *   property status: active
      *
+     *   display name: 'IsResolved'
+     */
+    readonly isResolved: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'PreviousVersion'
      */
     readonly previousVersion: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,16 +156,16 @@ export interface VersionDrift extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'VersionDrift';
-  primaryKeyApiName: 'entityId';
+  primaryKeyApiName: 'driftId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: VersionDrift.ObjectSet;
     props: VersionDrift.Props;
     linksType: VersionDrift.Links;
     strictProps: VersionDrift.StrictProps;
-    requiredProps: 'entityId';
+    requiredProps: 'driftId';
     apiName: 'VersionDrift';
-    description: 'A detected change between two consecutive collection runs for a specific asset (software added, removed, or modified).';
+    description: 'A detected version difference between two consecutive collection runs for an asset.';
     displayName: 'Version Drift';
     icon: {
       type: 'blueprint';
@@ -148,25 +174,24 @@ export interface VersionDrift extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      originatingRun: $ObjectMetadata.Link<CollectionRun, false>;
-      relatedDrifts: $ObjectMetadata.Link<AssetRecord, true>;
+      affectedAsset: $ObjectMetadata.Link<AssetRecord, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'driftId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AssetId'
+       *   display name: 'CanonicalTargetId'
        */
-      assetId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -188,6 +213,12 @@ export interface VersionDrift extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'DriftId'
+       */
+      driftId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'DriftType'
        */
       driftType: $PropertyDef<'string', 'nullable', 'single'>;
@@ -202,7 +233,7 @@ export interface VersionDrift extends $ObjectTypeDefinition {
        *
        *   display name: 'EntityId'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,9 +249,27 @@ export interface VersionDrift extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IsResolved'
+       */
+      isResolved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'PreviousVersion'
        */
       previousVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -236,7 +285,7 @@ export interface VersionDrift extends $ObjectTypeDefinition {
     };
     rid: 'ri.VersionDrift';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'driftId';
     type: 'object';
     visibility: undefined;
   };
@@ -246,7 +295,7 @@ export const VersionDrift = {
   type: 'object',
   apiName: 'VersionDrift',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'driftId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.VersionDrift',

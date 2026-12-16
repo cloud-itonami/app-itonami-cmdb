@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CollectionRun } from './CollectionRun.js';
+import type { AssetRecord } from './AssetRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,36 +17,51 @@ import type {
 
 export namespace ParityCheck {
   export type PropertyKeys =
-    | 'adapterResult'
+    | 'adapterResultDigest'
+    | 'canonicalTargetId'
     | 'checkedAt'
+    | 'checkId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
-    | 'fixtureId'
+    | 'functionName'
     | 'governanceStatus'
-    | 'guestResult'
-    | 'isPassing'
+    | 'guestResultDigest'
+    | 'isParityPass'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly validatedRun: $SingleLinkAccessor<CollectionRun>;
+    readonly verifiedAssets: AssetRecord.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AdapterResult'
+     *   display name: 'AdapterResultDigest'
      */
-    readonly adapterResult: $PropType['string'] | undefined;
+    readonly adapterResultDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CheckedAt'
      */
     readonly checkedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CheckId'
+     */
+    readonly checkId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -62,21 +77,15 @@ export namespace ParityCheck {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'FixtureId'
+     *   display name: 'FunctionName'
      */
-    readonly fixtureId: $PropType['string'] | undefined;
+    readonly functionName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +95,27 @@ export namespace ParityCheck {
     /**
      *   property status: active
      *
-     *   display name: 'GuestResult'
+     *   display name: 'GuestResultDigest'
      */
-    readonly guestResult: $PropType['string'] | undefined;
+    readonly guestResultDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsPassing'
+     *   display name: 'IsParityPass'
      */
-    readonly isPassing: $PropType['boolean'] | undefined;
+    readonly isParityPass: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +149,16 @@ export interface ParityCheck extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'ParityCheck';
-  primaryKeyApiName: 'entityId';
+  primaryKeyApiName: 'checkId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: ParityCheck.ObjectSet;
     props: ParityCheck.Props;
     linksType: ParityCheck.Links;
     strictProps: ParityCheck.StrictProps;
-    requiredProps: 'entityId';
+    requiredProps: 'checkId';
     apiName: 'ParityCheck';
-    description: 'A verification record confirming that guest and adapter computations produce identical results.';
+    description: 'A verification record confirming that guest and adapter implementations produce identical results for a given computation.';
     displayName: 'Parity Check';
     icon: {
       type: 'blueprint';
@@ -146,30 +167,42 @@ export interface ParityCheck extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      validatedRun: $ObjectMetadata.Link<CollectionRun, false>;
+      verifiedAssets: $ObjectMetadata.Link<AssetRecord, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'checkId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AdapterResult'
+       *   display name: 'AdapterResultDigest'
        */
-      adapterResult: $PropertyDef<'string', 'nullable', 'single'>;
+      adapterResultDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CheckedAt'
        */
       checkedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CheckId'
+       */
+      checkId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,21 +218,15 @@ export interface ParityCheck extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'FixtureId'
+       *   display name: 'FunctionName'
        */
-      fixtureId: $PropertyDef<'string', 'nullable', 'single'>;
+      functionName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +236,27 @@ export interface ParityCheck extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GuestResult'
+       *   display name: 'GuestResultDigest'
        */
-      guestResult: $PropertyDef<'string', 'nullable', 'single'>;
+      guestResultDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsPassing'
+       *   display name: 'IsParityPass'
        */
-      isPassing: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isParityPass: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +272,7 @@ export interface ParityCheck extends $ObjectTypeDefinition {
     };
     rid: 'ri.ParityCheck';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'checkId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +282,7 @@ export const ParityCheck = {
   type: 'object',
   apiName: 'ParityCheck',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'checkId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.ParityCheck',

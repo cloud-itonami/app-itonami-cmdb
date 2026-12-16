@@ -11,10 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace runParityCheck {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    adapterResult: {
-      displayName: 'AdapterResult';
+    adapterResultDigest: {
+      displayName: 'AdapterResultDigest';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     checkedAt: {
@@ -22,6 +28,12 @@ export namespace runParityCheck {
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    checkId: {
+      displayName: 'CheckId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -35,20 +47,14 @@ export namespace runParityCheck {
       nullable: false;
       type: 'boolean';
     };
-    entityId: {
-      displayName: 'EntityId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    fixtureId: {
-      displayName: 'FixtureId';
+    functionName: {
+      displayName: 'FunctionName';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -59,17 +65,29 @@ export namespace runParityCheck {
       nullable: false;
       type: 'string';
     };
-    guestResult: {
-      displayName: 'GuestResult';
+    guestResultDigest: {
+      displayName: 'GuestResultDigest';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isPassing: {
-      displayName: 'IsPassing';
+    isParityPass: {
+      displayName: 'IsParityPass';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,28 +104,34 @@ export namespace runParityCheck {
   };
 
   /**
-   * Execute a parity fixture row and record whether guest and adapter results match.
+   * Execute a parity verification between guest and adapter implementations for a pure computation function.
    */
   export interface Params {
-    readonly adapterResult: ActionParam.PrimitiveType<'string'>;
+    readonly adapterResultDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly checkedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly checkId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly fixtureId: ActionParam.PrimitiveType<'string'>;
+    readonly functionName: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly guestResult: ActionParam.PrimitiveType<'string'>;
+    readonly guestResultDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly isPassing?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isParityPass?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace runParityCheck {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Execute a parity fixture row and record whether guest and adapter results match.
+     * Execute a parity verification between guest and adapter implementations for a pure computation function.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: runParityCheck.Params,
@@ -132,29 +156,32 @@ export namespace runParityCheck {
 }
 
 /**
- * Execute a parity fixture row and record whether guest and adapter results match.
+ * Execute a parity verification between guest and adapter implementations for a pure computation function.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} adapterResult
+ * @param {ActionParam.PrimitiveType<"string">} adapterResultDigest
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [checkedAt]
+ * @param {ActionParam.PrimitiveType<"string">} checkId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} fixtureId
+ * @param {ActionParam.PrimitiveType<"string">} functionName
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} guestResult
- * @param {ActionParam.PrimitiveType<"boolean">} [isPassing]
+ * @param {ActionParam.PrimitiveType<"string">} guestResultDigest
+ * @param {ActionParam.PrimitiveType<"boolean">} [isParityPass]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface runParityCheck extends ActionDefinition<runParityCheck.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'runParityCheck';
-    description: 'Execute a parity fixture row and record whether guest and adapter results match.';
+    description: 'Execute a parity verification between guest and adapter implementations for a pure computation function.';
     displayName: 'Run Parity Check';
     modifiedEntities: {
       ParityCheck: {

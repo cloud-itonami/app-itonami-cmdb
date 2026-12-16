@@ -14,6 +14,8 @@ export {
   AssetRecord,
   CollectionRun,
   DependencyEdge,
+  RepositoryAnchor,
+  SekaiShushuDomain,
   ParityCheck,
   PriorityRule,
   VersionDrift,
