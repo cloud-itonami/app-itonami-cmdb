@@ -2,7 +2,7 @@
   "actionTypes": {
     "compute-priority-score": {
       "apiName": "compute-priority-score",
-      "description": "Recompute the priority score for an asset using active priority rules.",
+      "description": "Recalculate the priority score for an asset based on its dependency edges and active priority rules.",
       "displayName": "Compute Priority Score",
       "operations": [
         {
@@ -11,12 +11,12 @@
         }
       ],
       "parameters": {
-        "assetKind": {
+        "assetCategory": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AssetKind",
+          "displayName": "AssetCategory",
           "required": true,
           "typeClasses": []
         },
@@ -27,6 +27,24 @@
           "description": "",
           "displayName": "AssetName",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "checkId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CheckId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -136,6 +154,15 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "priorityScore": {
           "dataType": {
             "type": "double"
@@ -143,6 +170,42 @@
           "description": "",
           "displayName": "PriorityScore",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "ruleId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RuleId",
+          "required": false,
+          "typeClasses": []
+        },
+        "runId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RunId",
+          "required": false,
+          "typeClasses": []
+        },
+        "softwareVersion": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SoftwareVersion",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -169,7 +232,7 @@
     },
     "deactivate-asset": {
       "apiName": "deactivate-asset",
-      "description": "Mark an asset as inactive when it is decommissioned or removed from the ledger.",
+      "description": "Mark an asset as inactive, removing it from active dependency tracking.",
       "displayName": "Deactivate Asset",
       "operations": [
         {
@@ -178,12 +241,12 @@
         }
       ],
       "parameters": {
-        "assetKind": {
+        "assetCategory": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AssetKind",
+          "displayName": "AssetCategory",
           "required": true,
           "typeClasses": []
         },
@@ -194,6 +257,24 @@
           "description": "",
           "displayName": "AssetName",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "checkId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CheckId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -303,6 +384,15 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "priorityScore": {
           "dataType": {
             "type": "double"
@@ -310,6 +400,42 @@
           "description": "",
           "displayName": "PriorityScore",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "ruleId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RuleId",
+          "required": false,
+          "typeClasses": []
+        },
+        "runId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RunId",
+          "required": false,
+          "typeClasses": []
+        },
+        "softwareVersion": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SoftwareVersion",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -336,7 +462,7 @@
     },
     "detect-version-drift": {
       "apiName": "detect-version-drift",
-      "description": "Compare two consecutive collection runs and emit drift records for changed assets.",
+      "description": "Compare consecutive collection runs and emit version drift records for software additions, removals, and changes.",
       "displayName": "Detect Version Drift",
       "operations": [
         {
@@ -345,13 +471,13 @@
         }
       ],
       "parameters": {
-        "assetId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AssetId",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -369,7 +495,7 @@
           },
           "description": "",
           "displayName": "CurrentVersion",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "detectedAt": {
@@ -379,6 +505,15 @@
           "description": "",
           "displayName": "DetectedAt",
           "required": false,
+          "typeClasses": []
+        },
+        "driftId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DriftId",
+          "required": true,
           "typeClasses": []
         },
         "driftType": {
@@ -405,7 +540,7 @@
           },
           "description": "",
           "displayName": "EntityId",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "executionMode": {
@@ -470,6 +605,24 @@
             }
           }
         },
+        "isResolved": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsResolved",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "previousVersion": {
           "dataType": {
             "type": "string"
@@ -477,6 +630,15 @@
           "description": "",
           "displayName": "PreviousVersion",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -503,7 +665,7 @@
     },
     "register-asset": {
       "apiName": "register-asset",
-      "description": "Create a new asset record in the ledger from a collection output.",
+      "description": "Create a new asset record in the CMDB ledger from a host collection output.",
       "displayName": "Register Asset",
       "operations": [
         {
@@ -512,12 +674,12 @@
         }
       ],
       "parameters": {
-        "assetKind": {
+        "assetCategory": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AssetKind",
+          "displayName": "AssetCategory",
           "required": true,
           "typeClasses": []
         },
@@ -528,6 +690,24 @@
           "description": "",
           "displayName": "AssetName",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "checkId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CheckId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -637,6 +817,15 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "priorityScore": {
           "dataType": {
             "type": "double"
@@ -644,6 +833,42 @@
           "description": "",
           "displayName": "PriorityScore",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "ruleId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RuleId",
+          "required": false,
+          "typeClasses": []
+        },
+        "runId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RunId",
+          "required": false,
+          "typeClasses": []
+        },
+        "softwareVersion": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SoftwareVersion",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -670,7 +895,7 @@
     },
     "run-parity-check": {
       "apiName": "run-parity-check",
-      "description": "Execute a parity fixture row and record whether guest and adapter results match.",
+      "description": "Execute a parity verification between guest and adapter implementations for a pure computation function.",
       "displayName": "Run Parity Check",
       "operations": [
         {
@@ -679,12 +904,30 @@
         }
       ],
       "parameters": {
-        "adapterResult": {
+        "adapterResultDigest": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AdapterResult",
+          "displayName": "AdapterResultDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "checkId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CheckId",
           "required": true,
           "typeClasses": []
         },
@@ -715,15 +958,6 @@
           "required": true,
           "typeClasses": []
         },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
         "executionMode": {
           "dataType": {
             "type": "string"
@@ -751,12 +985,12 @@
             }
           }
         },
-        "fixtureId": {
+        "functionName": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "FixtureId",
+          "displayName": "FunctionName",
           "required": true,
           "typeClasses": []
         },
@@ -795,21 +1029,39 @@
             }
           }
         },
-        "guestResult": {
+        "guestResultDigest": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "GuestResult",
+          "displayName": "GuestResultDigest",
           "required": true,
           "typeClasses": []
         },
-        "isPassing": {
+        "isParityPass": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsPassing",
+          "displayName": "IsParityPass",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -838,117 +1090,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-cmdb under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "AssetRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -957,28 +1201,64 @@
       },
       "linkTypes": [
         {
-          "apiName": "dependencyEdges",
+          "apiName": "outgoingDependencies",
           "cardinality": "MANY",
-          "displayName": "dependencyEdges",
+          "displayName": "outgoingDependencies",
           "linkTypeRid": "ri.AssetRecord.asset-has-dependency.DependencyEdge",
           "objectTypeApiName": "DependencyEdge",
           "status": "ACTIVE"
         },
         {
-          "apiName": "appliedRules",
+          "apiName": "versionDrifts",
           "cardinality": "MANY",
-          "displayName": "appliedRules",
-          "linkTypeRid": "ri.AssetRecord.asset-scored-by-rule.PriorityRule",
+          "displayName": "versionDrifts",
+          "linkTypeRid": "ri.AssetRecord.asset-has-version-drift.VersionDrift",
+          "objectTypeApiName": "VersionDrift",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "sourceRun",
+          "cardinality": "ONE",
+          "displayName": "sourceRun",
+          "foreignKeyPropertyApiName": "runId",
+          "linkTypeRid": "ri.CollectionRun.collection-run-produced-asset.AssetRecord",
+          "objectTypeApiName": "CollectionRun",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "appliedRule",
+          "cardinality": "ONE",
+          "displayName": "appliedRule",
+          "foreignKeyPropertyApiName": "ruleId",
+          "linkTypeRid": "ri.PriorityRule.priority-rule-applied-to-asset.AssetRecord",
           "objectTypeApiName": "PriorityRule",
           "status": "ACTIVE"
         },
         {
-          "apiName": "affectedAsset",
+          "apiName": "checkSubject",
           "cardinality": "ONE",
-          "displayName": "affectedAsset",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.VersionDrift.drift-affects-asset.AssetRecord",
-          "objectTypeApiName": "VersionDrift",
+          "displayName": "checkSubject",
+          "foreignKeyPropertyApiName": "checkId",
+          "linkTypeRid": "ri.ParityCheck.parity-check-verifies-function.AssetRecord",
+          "objectTypeApiName": "ParityCheck",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.cmdb-asset-ledger-to-repository-anchor.AssetRecord",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.cmdb-asset-ledger-to-canonical-parent.AssetRecord",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -986,7 +1266,7 @@
         "aliases": [],
         "apiName": "AssetRecord",
         "datasources": [],
-        "description": "A managed IT asset (endpoint, server, cloud resource, SaaS, or data store) tracked in the ledger.",
+        "description": "A managed IT asset (endpoint, server, cloud resource, SaaS app, or data store) tracked in the CMDB ledger.",
         "displayName": "Asset Record",
         "icon": {
           "color": "#2D72D2",
@@ -996,12 +1276,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "assetKind": {
+          "assetCategory": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AssetKind",
-            "rid": "ri.AssetRecord.assetKind",
+            "displayName": "AssetCategory",
+            "rid": "ri.AssetRecord.assetCategory",
             "status": {
               "type": "active"
             },
@@ -1014,6 +1294,30 @@
             },
             "displayName": "AssetName",
             "rid": "ri.AssetRecord.assetName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AssetRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "checkId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CheckId",
+            "rid": "ri.AssetRecord.checkId",
             "status": {
               "type": "active"
             },
@@ -1104,12 +1408,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AssetRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "priorityScore": {
             "dataType": {
               "type": "double"
             },
             "displayName": "PriorityScore",
             "rid": "ri.AssetRecord.priorityScore",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AssetRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ruleId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RuleId",
+            "rid": "ri.AssetRecord.ruleId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "runId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RunId",
+            "rid": "ri.AssetRecord.runId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "softwareVersion": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SoftwareVersion",
+            "rid": "ri.AssetRecord.softwareVersion",
             "status": {
               "type": "active"
             },
@@ -1150,7 +1514,7 @@
     "CollectionRun": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1159,19 +1523,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "driftRecords",
+          "apiName": "collectedAssets",
           "cardinality": "MANY",
-          "displayName": "driftRecords",
-          "linkTypeRid": "ri.CollectionRun.collection-run-produced-drift.VersionDrift",
-          "objectTypeApiName": "VersionDrift",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "parityChecks",
-          "cardinality": "MANY",
-          "displayName": "parityChecks",
-          "linkTypeRid": "ri.CollectionRun.parity-check-validates-run.ParityCheck",
-          "objectTypeApiName": "ParityCheck",
+          "displayName": "collectedAssets",
+          "linkTypeRid": "ri.CollectionRun.collection-run-produced-asset.AssetRecord",
+          "objectTypeApiName": "AssetRecord",
           "status": "ACTIVE"
         }
       ],
@@ -1179,7 +1535,7 @@
         "aliases": [],
         "apiName": "CollectionRun",
         "datasources": [],
-        "description": "A single host data collection execution that produces raw records for diffing.",
+        "description": "A single host data collection execution that produces asset records, gaps, and drift comparisons.",
         "displayName": "Collection Run",
         "icon": {
           "color": "#2D72D2",
@@ -1187,8 +1543,44 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "runId",
         "properties": {
+          "assetCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "AssetCount",
+            "rid": "ri.CollectionRun.assetCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CollectionRun.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "completedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CompletedAt",
+            "rid": "ri.CollectionRun.completedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1207,18 +1599,6 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.CollectionRun.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityId",
-            "rid": "ri.CollectionRun.entityId",
             "status": {
               "type": "active"
             },
@@ -1261,48 +1641,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isRemoteShared": {
+          "isSuccessful": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsRemoteShared",
-            "rid": "ri.CollectionRun.isRemoteShared",
+            "displayName": "IsSuccessful",
+            "rid": "ri.CollectionRun.isSuccessful",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "recordCount": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "RecordCount",
-            "rid": "ri.CollectionRun.recordCount",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CollectionRun.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "runCompletedAt": {
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CollectionRun.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "runId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RunId",
+            "rid": "ri.CollectionRun.runId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "startedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "RunCompletedAt",
-            "rid": "ri.CollectionRun.runCompletedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "runStartedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "RunStartedAt",
-            "rid": "ri.CollectionRun.runStartedAt",
+            "displayName": "StartedAt",
+            "rid": "ri.CollectionRun.startedAt",
             "status": {
               "type": "active"
             },
@@ -1336,14 +1728,14 @@
         },
         "rid": "ri.CollectionRun",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "runId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "DependencyEdge": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1365,7 +1757,7 @@
         "aliases": [],
         "apiName": "DependencyEdge",
         "datasources": [],
-        "description": "A directed dependency relationship between two assets in the ledger.",
+        "description": "A directed edge representing a dependency relationship between two assets in the CMDB graph.",
         "displayName": "Dependency Edge",
         "icon": {
           "color": "#2D72D2",
@@ -1373,14 +1765,14 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "edgeId",
         "properties": {
-          "confidence": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "Confidence",
-            "rid": "ri.DependencyEdge.confidence",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DependencyEdge.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1399,12 +1791,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "criticality": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "Criticality",
+            "rid": "ri.DependencyEdge.criticality",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "dependencyType": {
             "dataType": {
               "type": "string"
             },
             "displayName": "DependencyType",
             "rid": "ri.DependencyEdge.dependencyType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "discoveredAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "DiscoveredAt",
+            "rid": "ri.DependencyEdge.discoveredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "edgeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EdgeId",
+            "rid": "ri.DependencyEdge.edgeId",
             "status": {
               "type": "active"
             },
@@ -1459,24 +1887,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceAssetId": {
+          "isBidirectional": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "SourceAssetId",
-            "rid": "ri.DependencyEdge.sourceAssetId",
+            "displayName": "IsBidirectional",
+            "rid": "ri.DependencyEdge.isBidirectional",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "targetAssetId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TargetAssetId",
-            "rid": "ri.DependencyEdge.targetAssetId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DependencyEdge.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DependencyEdge.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1510,14 +1950,14 @@
         },
         "rid": "ri.DependencyEdge",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "edgeId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "ParityCheck": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1526,12 +1966,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "validatedRun",
-          "cardinality": "ONE",
-          "displayName": "validatedRun",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CollectionRun.parity-check-validates-run.ParityCheck",
-          "objectTypeApiName": "CollectionRun",
+          "apiName": "verifiedAssets",
+          "cardinality": "MANY",
+          "displayName": "verifiedAssets",
+          "linkTypeRid": "ri.ParityCheck.parity-check-verifies-function.AssetRecord",
+          "objectTypeApiName": "AssetRecord",
           "status": "ACTIVE"
         }
       ],
@@ -1539,7 +1978,7 @@
         "aliases": [],
         "apiName": "ParityCheck",
         "datasources": [],
-        "description": "A verification record confirming that guest and adapter computations produce identical results.",
+        "description": "A verification record confirming that guest and adapter implementations produce identical results for a given computation.",
         "displayName": "Parity Check",
         "icon": {
           "color": "#2D72D2",
@@ -1547,14 +1986,38 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "checkId",
         "properties": {
-          "adapterResult": {
+          "adapterResultDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AdapterResult",
-            "rid": "ri.ParityCheck.adapterResult",
+            "displayName": "AdapterResultDigest",
+            "rid": "ri.ParityCheck.adapterResultDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ParityCheck.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "checkId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CheckId",
+            "rid": "ri.ParityCheck.checkId",
             "status": {
               "type": "active"
             },
@@ -1597,18 +2060,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "entityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityId",
-            "rid": "ri.ParityCheck.entityId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1621,12 +2072,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "fixtureId": {
+          "functionName": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "FixtureId",
-            "rid": "ri.ParityCheck.fixtureId",
+            "displayName": "FunctionName",
+            "rid": "ri.ParityCheck.functionName",
             "status": {
               "type": "active"
             },
@@ -1645,24 +2096,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "guestResult": {
+          "guestResultDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "GuestResult",
-            "rid": "ri.ParityCheck.guestResult",
+            "displayName": "GuestResultDigest",
+            "rid": "ri.ParityCheck.guestResultDigest",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isPassing": {
+          "isParityPass": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsPassing",
-            "rid": "ri.ParityCheck.isPassing",
+            "displayName": "IsParityPass",
+            "rid": "ri.ParityCheck.isParityPass",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ParityCheck.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ParityCheck.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1696,14 +2171,14 @@
         },
         "rid": "ri.ParityCheck",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "checkId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "PriorityRule": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1712,11 +2187,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "scoredAsset",
-          "cardinality": "ONE",
-          "displayName": "scoredAsset",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.AssetRecord.asset-scored-by-rule.PriorityRule",
+          "apiName": "scoredAssets",
+          "cardinality": "MANY",
+          "displayName": "scoredAssets",
+          "linkTypeRid": "ri.PriorityRule.priority-rule-applied-to-asset.AssetRecord",
           "objectTypeApiName": "AssetRecord",
           "status": "ACTIVE"
         }
@@ -1725,7 +2199,7 @@
         "aliases": [],
         "apiName": "PriorityRule",
         "datasources": [],
-        "description": "A rule used by the decision core to compute asset priority scores.",
+        "description": "A rule defining how priority scores are computed for assets based on dependency weights and business context.",
         "displayName": "Priority Rule",
         "icon": {
           "color": "#2D72D2",
@@ -1733,8 +2207,32 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "ruleId",
         "properties": {
+          "appliedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "AppliedAt",
+            "rid": "ri.PriorityRule.appliedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PriorityRule.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1753,18 +2251,6 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.PriorityRule.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityId",
-            "rid": "ri.PriorityRule.entityId",
             "status": {
               "type": "active"
             },
@@ -1807,6 +2293,42 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PriorityRule.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PriorityRule.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ruleId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RuleId",
+            "rid": "ri.PriorityRule.ruleId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "ruleName": {
             "dataType": {
               "type": "string"
@@ -1843,12 +2365,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "weight": {
+          "weightFactor": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "Weight",
-            "rid": "ri.PriorityRule.weight",
+            "displayName": "WeightFactor",
+            "rid": "ri.PriorityRule.weightFactor",
             "status": {
               "type": "active"
             },
@@ -1858,14 +2380,14 @@
         },
         "rid": "ri.PriorityRule",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "ruleId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "VersionDrift": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1874,19 +2396,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "originatingRun",
+          "apiName": "affectedAsset",
           "cardinality": "ONE",
-          "displayName": "originatingRun",
+          "displayName": "affectedAsset",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CollectionRun.collection-run-produced-drift.VersionDrift",
-          "objectTypeApiName": "CollectionRun",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "relatedDrifts",
-          "cardinality": "MANY",
-          "displayName": "relatedDrifts",
-          "linkTypeRid": "ri.VersionDrift.drift-affects-asset.AssetRecord",
+          "linkTypeRid": "ri.AssetRecord.asset-has-version-drift.VersionDrift",
           "objectTypeApiName": "AssetRecord",
           "status": "ACTIVE"
         }
@@ -1895,7 +2409,7 @@
         "aliases": [],
         "apiName": "VersionDrift",
         "datasources": [],
-        "description": "A detected change between two consecutive collection runs for a specific asset (software added, removed, or modified).",
+        "description": "A detected version difference between two consecutive collection runs for an asset.",
         "displayName": "Version Drift",
         "icon": {
           "color": "#2D72D2",
@@ -1903,14 +2417,14 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "driftId",
         "properties": {
-          "assetId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AssetId",
-            "rid": "ri.VersionDrift.assetId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.VersionDrift.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1947,6 +2461,18 @@
             },
             "displayName": "DetectedAt",
             "rid": "ri.VersionDrift.detectedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "driftId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DriftId",
+            "rid": "ri.VersionDrift.driftId",
             "status": {
               "type": "active"
             },
@@ -2013,12 +2539,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "isResolved": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsResolved",
+            "rid": "ri.VersionDrift.isResolved",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.VersionDrift.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "previousVersion": {
             "dataType": {
               "type": "string"
             },
             "displayName": "PreviousVersion",
             "rid": "ri.VersionDrift.previousVersion",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.VersionDrift.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2052,57 +2614,179 @@
         },
         "rid": "ri.VersionDrift",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "driftId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "cmdbAssetLedgerGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "cmdbAssetLedgerGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.cmdb-asset-ledger-to-repository-anchor.AssetRecord",
+          "objectTypeApiName": "AssetRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "cmdbAssetLedgerDomainItems",
+          "cardinality": "MANY",
+          "displayName": "cmdbAssetLedgerDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.cmdb-asset-ledger-to-canonical-parent.AssetRecord",
+          "objectTypeApiName": "AssetRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiCmdb",
-    "description": "Ontology for the itonami CMDB asset and dependency ledger, covering asset records, dependency edges, collection runs, priority scoring, and version drift detection.",
-    "displayName": "Itonami Asset Ledger",
+    "description": "Ontology for tracking IT assets, their dependencies, version drift, and priority scoring across endpoints, servers, cloud, SaaS, and data sources.",
+    "displayName": "Itonami CMDB Asset Ledger",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cmdb-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

@@ -2,8 +2,12 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { DependencyEdge } from './DependencyEdge.js';
-import type { PriorityRule } from './PriorityRule.js';
 import type { VersionDrift } from './VersionDrift.js';
+import type { CollectionRun } from './CollectionRun.js';
+import type { PriorityRule } from './PriorityRule.js';
+import type { ParityCheck } from './ParityCheck.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,8 +23,10 @@ import type {
 
 export namespace AssetRecord {
   export type PropertyKeys =
-    | 'assetKind'
+    | 'assetCategory'
     | 'assetName'
+    | 'canonicalTargetId'
+    | 'checkId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
@@ -28,29 +34,50 @@ export namespace AssetRecord {
     | 'governanceStatus'
     | 'isActive'
     | 'lastCollectedAt'
+    | 'ontologyVerificationState'
     | 'priorityScore'
+    | 'repositoryAnchorId'
+    | 'ruleId'
+    | 'runId'
+    | 'softwareVersion'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly affectedAsset: $SingleLinkAccessor<VersionDrift>;
-    readonly appliedRules: PriorityRule.ObjectSet;
-    readonly dependencyEdges: DependencyEdge.ObjectSet;
+    readonly appliedRule: $SingleLinkAccessor<PriorityRule>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly checkSubject: $SingleLinkAccessor<ParityCheck>;
+    readonly outgoingDependencies: DependencyEdge.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly sourceRun: $SingleLinkAccessor<CollectionRun>;
+    readonly versionDrifts: VersionDrift.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssetKind'
+     *   display name: 'AssetCategory'
      */
-    readonly assetKind: $PropType['string'] | undefined;
+    readonly assetCategory: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'AssetName'
      */
     readonly assetName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CheckId'
+     */
+    readonly checkId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -96,9 +123,39 @@ export namespace AssetRecord {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'PriorityScore'
      */
     readonly priorityScore: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RuleId'
+     */
+    readonly ruleId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RunId'
+     */
+    readonly runId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SoftwareVersion'
+     */
+    readonly softwareVersion: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -141,7 +198,7 @@ export interface AssetRecord extends $ObjectTypeDefinition {
     strictProps: AssetRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'AssetRecord';
-    description: 'A managed IT asset (endpoint, server, cloud resource, SaaS, or data store) tracked in the ledger.';
+    description: 'A managed IT asset (endpoint, server, cloud resource, SaaS app, or data store) tracked in the CMDB ledger.';
     displayName: 'Asset Record';
     icon: {
       type: 'blueprint';
@@ -150,15 +207,19 @@ export interface AssetRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      affectedAsset: $ObjectMetadata.Link<VersionDrift, false>;
-      appliedRules: $ObjectMetadata.Link<PriorityRule, true>;
-      dependencyEdges: $ObjectMetadata.Link<DependencyEdge, true>;
+      appliedRule: $ObjectMetadata.Link<PriorityRule, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      checkSubject: $ObjectMetadata.Link<ParityCheck, false>;
+      outgoingDependencies: $ObjectMetadata.Link<DependencyEdge, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      sourceRun: $ObjectMetadata.Link<CollectionRun, false>;
+      versionDrifts: $ObjectMetadata.Link<VersionDrift, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -167,15 +228,27 @@ export interface AssetRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AssetKind'
+       *   display name: 'AssetCategory'
        */
-      assetKind: $PropertyDef<'string', 'nullable', 'single'>;
+      assetCategory: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'AssetName'
        */
       assetName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CheckId'
+       */
+      checkId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -221,9 +294,39 @@ export interface AssetRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'PriorityScore'
        */
       priorityScore: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RuleId'
+       */
+      ruleId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RunId'
+       */
+      runId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SoftwareVersion'
+       */
+      softwareVersion: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

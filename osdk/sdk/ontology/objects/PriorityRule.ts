@@ -17,22 +17,38 @@ import type {
 
 export namespace PriorityRule {
   export type PropertyKeys =
+    | 'appliedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'ruleId'
     | 'ruleName'
     | 'updatedAt'
     | 'validationDigest'
-    | 'weight';
+    | 'weightFactor';
 
   export interface Links {
-    readonly scoredAsset: $SingleLinkAccessor<AssetRecord>;
+    readonly scoredAssets: AssetRecord.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'AppliedAt'
+     */
+    readonly appliedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -45,12 +61,6 @@ export namespace PriorityRule {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -72,6 +82,24 @@ export namespace PriorityRule {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RuleId'
+     */
+    readonly ruleId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'RuleName'
      */
     readonly ruleName: $PropType['string'] | undefined;
@@ -90,9 +118,9 @@ export namespace PriorityRule {
     /**
      *   property status: active
      *
-     *   display name: 'Weight'
+     *   display name: 'WeightFactor'
      */
-    readonly weight: $PropType['double'] | undefined;
+    readonly weightFactor: $PropType['double'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -114,16 +142,16 @@ export interface PriorityRule extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'PriorityRule';
-  primaryKeyApiName: 'entityId';
+  primaryKeyApiName: 'ruleId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: PriorityRule.ObjectSet;
     props: PriorityRule.Props;
     linksType: PriorityRule.Links;
     strictProps: PriorityRule.StrictProps;
-    requiredProps: 'entityId';
+    requiredProps: 'ruleId';
     apiName: 'PriorityRule';
-    description: 'A rule used by the decision core to compute asset priority scores.';
+    description: 'A rule defining how priority scores are computed for assets based on dependency weights and business context.';
     displayName: 'Priority Rule';
     icon: {
       type: 'blueprint';
@@ -132,18 +160,30 @@ export interface PriorityRule extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      scoredAsset: $ObjectMetadata.Link<AssetRecord, false>;
+      scoredAssets: $ObjectMetadata.Link<AssetRecord, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'ruleId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'AppliedAt'
+       */
+      appliedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -156,12 +196,6 @@ export interface PriorityRule extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -183,6 +217,24 @@ export interface PriorityRule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RuleId'
+       */
+      ruleId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'RuleName'
        */
       ruleName: $PropertyDef<'string', 'nullable', 'single'>;
@@ -201,13 +253,13 @@ export interface PriorityRule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Weight'
+       *   display name: 'WeightFactor'
        */
-      weight: $PropertyDef<'double', 'nullable', 'single'>;
+      weightFactor: $PropertyDef<'double', 'nullable', 'single'>;
     };
     rid: 'ri.PriorityRule';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'ruleId';
     type: 'object';
     visibility: undefined;
   };
@@ -217,7 +269,7 @@ export const PriorityRule = {
   type: 'object',
   apiName: 'PriorityRule',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'ruleId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.PriorityRule',

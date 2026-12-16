@@ -11,8 +11,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace deactivateAsset {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    assetKind: {
-      displayName: 'AssetKind';
+    assetCategory: {
+      displayName: 'AssetCategory';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -21,6 +21,18 @@ export namespace deactivateAsset {
       displayName: 'AssetName';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    checkId: {
+      displayName: 'CheckId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -65,11 +77,41 @@ export namespace deactivateAsset {
       nullable: true;
       type: 'timestamp';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     priorityScore: {
       displayName: 'PriorityScore';
       multiplicity: false;
       nullable: false;
       type: 'double';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    ruleId: {
+      displayName: 'RuleId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    runId: {
+      displayName: 'RunId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    softwareVersion: {
+      displayName: 'SoftwareVersion';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,12 +128,16 @@ export namespace deactivateAsset {
   };
 
   /**
-   * Mark an asset as inactive when it is decommissioned or removed from the ledger.
+   * Mark an asset as inactive, removing it from active dependency tracking.
    */
   export interface Params {
-    readonly assetKind: ActionParam.PrimitiveType<'string'>;
+    readonly assetCategory: ActionParam.PrimitiveType<'string'>;
 
     readonly assetName: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly checkId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -107,7 +153,17 @@ export namespace deactivateAsset {
 
     readonly lastCollectedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly priorityScore: ActionParam.PrimitiveType<'double'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly ruleId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly runId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly softwareVersion?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +173,7 @@ export namespace deactivateAsset {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Mark an asset as inactive when it is decommissioned or removed from the ledger.
+     * Mark an asset as inactive, removing it from active dependency tracking.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: deactivateAsset.Params,
@@ -132,14 +188,16 @@ export namespace deactivateAsset {
 }
 
 /**
- * Mark an asset as inactive when it is decommissioned or removed from the ledger.
+ * Mark an asset as inactive, removing it from active dependency tracking.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} assetKind
+ * @param {ActionParam.PrimitiveType<"string">} assetCategory
  * @param {ActionParam.PrimitiveType<"string">} assetName
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [checkId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
@@ -147,14 +205,19 @@ export namespace deactivateAsset {
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
  * @param {ActionParam.PrimitiveType<"timestamp">} [lastCollectedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"double">} priorityScore
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [ruleId]
+ * @param {ActionParam.PrimitiveType<"string">} [runId]
+ * @param {ActionParam.PrimitiveType<"string">} [softwareVersion]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface deactivateAsset extends ActionDefinition<deactivateAsset.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'deactivateAsset';
-    description: 'Mark an asset as inactive when it is decommissioned or removed from the ledger.';
+    description: 'Mark an asset as inactive, removing it from active dependency tracking.';
     displayName: 'Deactivate Asset';
     modifiedEntities: {
       AssetRecord: {

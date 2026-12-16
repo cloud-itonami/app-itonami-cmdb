@@ -11,10 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace detectVersionDrift {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    assetId: {
-      displayName: 'AssetId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -26,7 +26,7 @@ export namespace detectVersionDrift {
     currentVersion: {
       displayName: 'CurrentVersion';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'string';
     };
     detectedAt: {
@@ -34,6 +34,12 @@ export namespace detectVersionDrift {
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    driftId: {
+      displayName: 'DriftId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     driftType: {
       displayName: 'DriftType';
@@ -50,7 +56,7 @@ export namespace detectVersionDrift {
     entityId: {
       displayName: 'EntityId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     executionMode: {
@@ -65,10 +71,28 @@ export namespace detectVersionDrift {
       nullable: false;
       type: 'string';
     };
+    isResolved: {
+      displayName: 'IsResolved';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     previousVersion: {
       displayName: 'PreviousVersion';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,28 +110,36 @@ export namespace detectVersionDrift {
   };
 
   /**
-   * Compare two consecutive collection runs and emit drift records for changed assets.
+   * Compare consecutive collection runs and emit version drift records for software additions, removals, and changes.
    */
   export interface Params {
-    readonly assetId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly currentVersion?: ActionParam.PrimitiveType<'string'> | null;
+    readonly currentVersion: ActionParam.PrimitiveType<'string'>;
 
     readonly detectedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly driftId: ActionParam.PrimitiveType<'string'>;
 
     readonly driftType: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
+    readonly entityId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly isResolved?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly previousVersion: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace detectVersionDrift {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Compare two consecutive collection runs and emit drift records for changed assets.
+     * Compare consecutive collection runs and emit version drift records for software additions, removals, and changes.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: detectVersionDrift.Params,
@@ -132,29 +164,33 @@ export namespace detectVersionDrift {
 }
 
 /**
- * Compare two consecutive collection runs and emit drift records for changed assets.
+ * Compare consecutive collection runs and emit version drift records for software additions, removals, and changes.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} assetId
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} [currentVersion]
+ * @param {ActionParam.PrimitiveType<"string">} currentVersion
  * @param {ActionParam.PrimitiveType<"timestamp">} [detectedAt]
+ * @param {ActionParam.PrimitiveType<"string">} driftId
  * @param {ActionParam.PrimitiveType<"string">} driftType
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
+ * @param {ActionParam.PrimitiveType<"string">} [entityId]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"boolean">} [isResolved]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} previousVersion
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface detectVersionDrift extends ActionDefinition<detectVersionDrift.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'detectVersionDrift';
-    description: 'Compare two consecutive collection runs and emit drift records for changed assets.';
+    description: 'Compare consecutive collection runs and emit version drift records for software additions, removals, and changes.';
     displayName: 'Detect Version Drift';
     modifiedEntities: {
       VersionDrift: {

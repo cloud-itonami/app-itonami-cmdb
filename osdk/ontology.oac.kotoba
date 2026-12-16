@@ -2,115 +2,135 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.itonamicmdb.ontology
+(ontology cloud.itonami.cmdbassetledger.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-cmdb")
-  (:iri-base "https://itonami.cloud/ns/itonami-cmdb#")
+  (:iri-base "https://itonami.cloud/ns/cmdb-asset-ledger#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :itonami-cmdb/AssetRecord
+  (class :cmdb-asset-ledger/AssetRecord
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-cmdb/DomainGovernedArtifact])
-    (:primary-key :itonami-cmdb/entityId)
-    (:required [:itonami-cmdb/entityId :itonami-cmdb/assetName :itonami-cmdb/assetKind :itonami-cmdb/priorityScore :itonami-cmdb/lastCollectedAt :itonami-cmdb/isActive])
-    (:invariant "An AssetRecord must transition through registered -> active -> inactive; no direct skip from registered to inactive.")
-    (:meaning "governs"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :cmdb-asset-ledger/entityId)
+    (:required [:cmdb-asset-ledger/entityId :cmdb-asset-ledger/assetName :cmdb-asset-ledger/assetCategory :cmdb-asset-ledger/priorityScore :cmdb-asset-ledger/isActive :cmdb-asset-ledger/lastCollectedAt :cmdb-asset-ledger/softwareVersion :cmdb-asset-ledger/runId :cmdb-asset-ledger/ruleId :cmdb-asset-ledger/checkId])
+    (:invariant "An asset must have at least one active collection run before it can be marked inactive.")
+    (:meaning "governs the state transitions of an asset from registration through active monitoring to deactivation"))
 
-  (class :itonami-cmdb/DependencyEdge
+  (class :cmdb-asset-ledger/DependencyEdge
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-cmdb/DomainGovernedArtifact])
-    (:primary-key :itonami-cmdb/entityId)
-    (:required [:itonami-cmdb/entityId :itonami-cmdb/sourceAssetId :itonami-cmdb/targetAssetId :itonami-cmdb/dependencyType :itonami-cmdb/confidence])
-    (:invariant "Every DependencyEdge must reference exactly two distinct AssetRecords that both exist in the ledger.")
-    (:meaning "governs"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :cmdb-asset-ledger/edgeId)
+    (:required [:cmdb-asset-ledger/edgeId :cmdb-asset-ledger/dependencyType :cmdb-asset-ledger/criticality :cmdb-asset-ledger/isBidirectional :cmdb-asset-ledger/discoveredAt :cmdb-asset-ledger/entityId])
+    (:invariant "Every DependencyEdge must reference exactly two AssetRecords that both exist in the ledger.")
+    (:meaning "ensures referential integrity of dependency edges between assets and prevents orphaned edges"))
 
-  (class :itonami-cmdb/CollectionRun
+  (class :cmdb-asset-ledger/VersionDrift
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-cmdb/DomainGovernedArtifact])
-    (:primary-key :itonami-cmdb/entityId)
-    (:required [:itonami-cmdb/entityId :itonami-cmdb/runStartedAt :itonami-cmdb/runCompletedAt :itonami-cmdb/recordCount :itonami-cmdb/gapCount :itonami-cmdb/isRemoteShared])
-    (:invariant "Once a CollectionRun has a completedAt timestamp, its recordCount and gapCount must not change.")
-    (:meaning "governs"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :cmdb-asset-ledger/driftId)
+    (:required [:cmdb-asset-ledger/driftId :cmdb-asset-ledger/previousVersion :cmdb-asset-ledger/currentVersion :cmdb-asset-ledger/driftType :cmdb-asset-ledger/detectedAt :cmdb-asset-ledger/isResolved :cmdb-asset-ledger/entityId])
+    (:invariant "A VersionDrift cannot be marked resolved unless its affected asset has a newer collection run.")
+    (:meaning "tracks version differences across collection runs and enforces resolution workflow"))
 
-  (class :itonami-cmdb/VersionDrift
+  (class :cmdb-asset-ledger/PriorityRule
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-cmdb/DomainGovernedArtifact])
-    (:primary-key :itonami-cmdb/entityId)
-    (:required [:itonami-cmdb/entityId :itonami-cmdb/assetId :itonami-cmdb/driftType :itonami-cmdb/previousVersion :itonami-cmdb/currentVersion :itonami-cmdb/detectedAt])
-    (:invariant "For any given assetId and collection run pair, at most one VersionDrift may exist per driftType.")
-    (:meaning "governs"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :cmdb-asset-ledger/ruleId)
+    (:required [:cmdb-asset-ledger/ruleId :cmdb-asset-ledger/ruleName :cmdb-asset-ledger/weightFactor :cmdb-asset-ledger/isActive :cmdb-asset-ledger/appliedAt])
+    (:invariant "A priority score must be recalculated whenever any active PriorityRule or DependencyEdge criticality changes.")
+    (:meaning "computes and validates priority scores using active rules and dependency criticality weights"))
 
-  (class :itonami-cmdb/PriorityRule
+  (class :cmdb-asset-ledger/CollectionRun
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-cmdb/DomainGovernedArtifact])
-    (:primary-key :itonami-cmdb/entityId)
-    (:required [:itonami-cmdb/entityId :itonami-cmdb/ruleName :itonami-cmdb/weight :itonami-cmdb/isActive])
-    (:invariant "A ParityCheck with isPassing=true must have guestResult exactly equal to adapterResult.")
-    (:meaning "governs"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :cmdb-asset-ledger/runId)
+    (:required [:cmdb-asset-ledger/runId :cmdb-asset-ledger/startedAt :cmdb-asset-ledger/completedAt :cmdb-asset-ledger/assetCount :cmdb-asset-ledger/gapCount :cmdb-asset-ledger/isSuccessful])
+    (:invariant "A ParityCheck must pass before any new pure function can be promoted to production use.")
+    (:meaning "guarantees that guest and adapter implementations produce identical outputs for shared pure functions"))
 
-  (class :itonami-cmdb/ParityCheck
+  (class :cmdb-asset-ledger/ParityCheck
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-cmdb/DomainGovernedArtifact])
-    (:primary-key :itonami-cmdb/entityId)
-    (:required [:itonami-cmdb/entityId :itonami-cmdb/fixtureId :itonami-cmdb/guestResult :itonami-cmdb/adapterResult :itonami-cmdb/isPassing :itonami-cmdb/checkedAt])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :cmdb-asset-ledger/checkId)
+    (:required [:cmdb-asset-ledger/checkId :cmdb-asset-ledger/functionName :cmdb-asset-ledger/guestResultDigest :cmdb-asset-ledger/adapterResultDigest :cmdb-asset-ledger/isParityPass :cmdb-asset-ledger/checkedAt])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A verification record confirming that guest and adapter computations produce identical results."))
+    (:meaning "A verification record confirming that guest and adapter implementations produce identical results for a given computation."))
 
-  (relation :itonami-cmdb/assetHasDependency
-    (:from :itonami-cmdb/AssetRecord)
-    (:to :itonami-cmdb/DependencyEdge)
-    (:foreign-key :itonami-cmdb/entityId))
+  (relation :cmdb-asset-ledger/assetHasDependency
+    (:from :cmdb-asset-ledger/AssetRecord)
+    (:to :cmdb-asset-ledger/DependencyEdge)
+    (:foreign-key :cmdb-asset-ledger/entityId))
 
-  (relation :itonami-cmdb/collectionRunProducedDrift
-    (:from :itonami-cmdb/CollectionRun)
-    (:to :itonami-cmdb/VersionDrift)
-    (:foreign-key :itonami-cmdb/entityId))
+  (relation :cmdb-asset-ledger/assetHasVersionDrift
+    (:from :cmdb-asset-ledger/AssetRecord)
+    (:to :cmdb-asset-ledger/VersionDrift)
+    (:foreign-key :cmdb-asset-ledger/entityId))
 
-  (relation :itonami-cmdb/assetScoredByRule
-    (:from :itonami-cmdb/AssetRecord)
-    (:to :itonami-cmdb/PriorityRule)
-    (:foreign-key :itonami-cmdb/entityId))
+  (relation :cmdb-asset-ledger/collectionRunProducedAsset
+    (:from :cmdb-asset-ledger/CollectionRun)
+    (:to :cmdb-asset-ledger/AssetRecord)
+    (:foreign-key :cmdb-asset-ledger/runId))
 
-  (relation :itonami-cmdb/driftAffectsAsset
-    (:from :itonami-cmdb/VersionDrift)
-    (:to :itonami-cmdb/AssetRecord)
-    (:foreign-key :itonami-cmdb/entityId))
+  (relation :cmdb-asset-ledger/priorityRuleAppliedToAsset
+    (:from :cmdb-asset-ledger/PriorityRule)
+    (:to :cmdb-asset-ledger/AssetRecord)
+    (:foreign-key :cmdb-asset-ledger/ruleId))
 
-  (relation :itonami-cmdb/parityCheckValidatesRun
-    (:from :itonami-cmdb/CollectionRun)
-    (:to :itonami-cmdb/ParityCheck)
-    (:foreign-key :itonami-cmdb/entityId))
+  (relation :cmdb-asset-ledger/parityCheckVerifiesFunction
+    (:from :cmdb-asset-ledger/ParityCheck)
+    (:to :cmdb-asset-ledger/AssetRecord)
+    (:foreign-key :cmdb-asset-ledger/checkId))
 
-  (action :itonami-cmdb/register-asset
-    (:target :itonami-cmdb/AssetRecord)
+  (cross-relation :cmdb-asset-ledger/cmdbAssetLedgerToRepositoryAnchor
+    (:from :cmdb-asset-ledger/AssetRecord)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :cmdb-asset-ledger/repositoryAnchorId))
+
+  (cross-relation :cmdb-asset-ledger/cmdbAssetLedgerToCanonicalParent
+    (:from :cmdb-asset-ledger/AssetRecord)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :cmdb-asset-ledger/canonicalTargetId))
+
+  (action :cmdb-asset-ledger/register-asset
+    (:target :cmdb-asset-ledger/AssetRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Create a new asset record in the ledger from a collection output."))
+    (:meaning "Create a new asset record in the CMDB ledger from a host collection output."))
 
-  (action :itonami-cmdb/compute-priority-score
-    (:target :itonami-cmdb/AssetRecord)
+  (action :cmdb-asset-ledger/deactivate-asset
+    (:target :cmdb-asset-ledger/AssetRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Recompute the priority score for an asset using active priority rules."))
+    (:meaning "Mark an asset as inactive, removing it from active dependency tracking."))
 
-  (action :itonami-cmdb/detect-version-drift
-    (:target :itonami-cmdb/VersionDrift)
+  (action :cmdb-asset-ledger/compute-priority-score
+    (:target :cmdb-asset-ledger/AssetRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Compare two consecutive collection runs and emit drift records for changed assets."))
+    (:meaning "Recalculate the priority score for an asset based on its dependency edges and active priority rules."))
 
-  (action :itonami-cmdb/run-parity-check
-    (:target :itonami-cmdb/ParityCheck)
+  (action :cmdb-asset-ledger/detect-version-drift
+    (:target :cmdb-asset-ledger/VersionDrift)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Execute a parity fixture row and record whether guest and adapter results match."))
+    (:meaning "Compare consecutive collection runs and emit version drift records for software additions, removals, and changes."))
 
-  (action :itonami-cmdb/deactivate-asset
-    (:target :itonami-cmdb/AssetRecord)
+  (action :cmdb-asset-ledger/run-parity-check
+    (:target :cmdb-asset-ledger/ParityCheck)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Mark an asset as inactive when it is decommissioned or removed from the ledger."))
+    (:meaning "Execute a parity verification between guest and adapter implementations for a pure computation function."))
 
 )
